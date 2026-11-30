@@ -11,6 +11,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Coloca <title> e <meta> sempre dentro do <head> (necessário para a
+  // verificação do Google Search Console encontrar a tag google-site-verification)
+  htmlLimitedBots: /.*/,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
