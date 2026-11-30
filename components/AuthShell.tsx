@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function AuthShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -12,6 +13,12 @@ export default function AuthShell({ title, children }: { title: string; children
       </div>
       <div className="mx-auto -mt-10 max-w-md px-4 pb-12">
         <div className="rounded-2xl bg-white p-6 shadow-xl">{children}</div>
+        <footer className="mt-6 text-center text-sm text-tinta/60">
+          <p>Agenda da Comunidade Cristã Aviva: cultos, eventos dos ministérios, avisos e escalas da igreja.</p>
+          <p className="mt-2">
+            <Link href="/privacidade" className="font-bold text-aviva underline">Política de Privacidade</Link>
+          </p>
+        </footer>
       </div>
     </main>
   );

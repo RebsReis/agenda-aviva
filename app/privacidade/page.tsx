@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 
-// ⚠️ Antes de publicar: preencha CNPJ e e-mail de contato (procure por "PREENCHER").
-const CONTATO_EMAIL = "PREENCHER@email.com";
-const CNPJ = "PREENCHER";
+// Contato da igreja para assuntos de privacidade. Preencha o CNPJ quando tiver (vazio = não aparece).
+const CONTATO_EMAIL = "comunidadecristaaviva05@gmail.com";
+const CNPJ = "";
 const ATUALIZADA_EM = "26 de novembro de 2026";
 
 export const metadata = { title: "Política de Privacidade · Agenda Aviva" };
@@ -23,11 +23,11 @@ export default function PrivacidadePage() {
         <section>
           <h2>1. Quem cuida dos seus dados</h2>
           <p>
-            A <b>Comunidade Cristã Aviva</b> (CNPJ {CNPJ}), Rua João Crispiniano Soares, 420 — Pq. Boa Esperança, é a controladora
+            A <b>Comunidade Cristã Aviva</b>{CNPJ ? ` (CNPJ ${CNPJ})` : ""}, Rua João Crispiniano Soares, 420 — Pq. Boa Esperança, é a controladora
             dos dados tratados na Agenda Aviva, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018 — LGPD).
           </p>
           <p className="mt-2">
-            Encarregada pelo tratamento de dados (DPO): <b>Rebeca Reis</b> — {CONTATO_EMAIL}.
+            Encarregada pelo tratamento de dados (DPO): <b>Rebeca Reis</b> — <a href={`mailto:${CONTATO_EMAIL}`} className="font-bold text-aviva underline">{CONTATO_EMAIL}</a>.
           </p>
         </section>
 
@@ -43,6 +43,15 @@ export default function PrivacidadePage() {
           <p className="mt-2">
             <b>Aniversariantes:</b> a secretaria da igreja pode publicar no mural o nome e o <b>dia e mês</b> do aniversário (nunca o ano) de quem autorizar.
             Para retirar seu nome, peça à secretaria ou escreva para o e-mail de contato abaixo.
+          </p>
+        </section>
+
+        <section>
+          <h2>Login com Google</h2>
+          <p>
+            Se você escolher <b>Entrar com Google</b>, recebemos do Google apenas o seu <b>nome</b> e o seu <b>endereço de e-mail</b>.
+            Não acessamos seus contatos, arquivos, agenda do Google ou qualquer outro dado da sua conta Google, e não guardamos sua senha do Google.
+            Esses dados são usados só para criar e identificar sua conta na Agenda Aviva, conforme esta política, e nunca são vendidos ou repassados a terceiros.
           </p>
         </section>
 
