@@ -54,5 +54,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.png|.*\\.(?:png|jpg|jpeg|svg|webp|webmanifest)$).*)"],
+  // Arquivos estáticos e arquivos de verificação do Google (google*.html) não passam pelo login
+  matcher: ["/((?!_next/static|_next/image|favicon.png|google[a-zA-Z0-9]+\\.html|.*\\.(?:png|jpg|jpeg|svg|webp|webmanifest)$).*)"],
 };
