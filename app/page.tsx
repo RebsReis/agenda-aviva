@@ -2,6 +2,8 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import EventCard from "@/components/EventCard";
 import Mural from "@/components/Mural";
+import Landing from "@/components/Landing";
+import { SUPABASE_READY } from "@/lib/supabase/env";
 import DutyBoard from "@/components/DutyBoard";
 import ChipRow from "@/components/ChipRow";
 import MinistryTeam from "@/components/MinistryTeam";
@@ -16,6 +18,13 @@ import { ESCALAS_MINISTERIO, MURAL_MINISTRY, type Duty, type EventRow, type Mini
 type Search = { v?: string; d?: string; m?: string; equipe?: string; ok?: string };
 
 export default async function AgendaPage({ searchParams }: { searchParams: Promise<Search> }) {
+  // Visitante sem login vê a página pública que explica o app
+  if (!SUPABASE_READY) return <Landing />;
+  const {
+    data: { user: visitor },
+  } = await (await createClient()).auth.getUser();
+  if (!visitor) return <Landing />;
+
   const session = await requireSession();
   const sp = await searchParams;
   const view: View = sp.v === "semana" || sp.v === "ano" ? sp.v : "mes";

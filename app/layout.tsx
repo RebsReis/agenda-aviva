@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Agenda Aviva",
-  description: "Agenda da Comunidade Cristã Aviva",
+  title: "Agenda Aviva · Comunidade Cristã Aviva",
+  description: "Agenda Aviva: o aplicativo oficial de agenda da Comunidade Cristã Aviva, com cultos, eventos, avisos e escalas da igreja.",
+  // Verificação do domínio no Google Search Console (variável na Vercel: GOOGLE_SITE_VERIFICATION)
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   manifest: "/manifest.webmanifest",
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Aviva", statusBarStyle: "default" },

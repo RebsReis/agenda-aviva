@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 // Contato da igreja para assuntos de privacidade. Preencha o CNPJ quando tiver (vazio = não aparece).
-const CONTATO_EMAIL = "comunidadecristaaviva05@gmail.com";
+const CONTATO_EMAIL = CONTACT_EMAIL;
 const CNPJ = "";
 const ATUALIZADA_EM = "26 de novembro de 2026";
 
-export const metadata = { title: "Política de Privacidade · Agenda Aviva" };
+export const metadata = { title: "Política de Privacidade · Agenda Aviva · Comunidade Cristã Aviva" };
 
 export default function PrivacidadePage() {
   return (
@@ -15,6 +16,7 @@ export default function PrivacidadePage() {
         <div className="mx-auto max-w-2xl">
           <Link href="/"><Image src="/logo-aviva-branco.png" alt="Comunidade Cristã Aviva" width={200} height={34} /></Link>
           <h1 className="titulo mt-6 text-4xl">Política de Privacidade</h1>
+          <p className="mt-1 font-semibold">Agenda Aviva · Comunidade Cristã Aviva</p>
           <p className="mt-1 text-sm opacity-90">Atualizada em {ATUALIZADA_EM}</p>
         </div>
       </div>

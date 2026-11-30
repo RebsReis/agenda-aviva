@@ -8,6 +8,9 @@ const PUBLIC_PATHS = ["/login", "/cadastro", "/recuperar-senha", "/auth", "/priv
 export async function middleware(request: NextRequest) {
   // Sem as chaves do Supabase configuradas, mostra um aviso em vez de quebrar
   if (!SUPABASE_READY) {
+    // Página inicial e política continuam públicas mesmo sem o banco configurado
+    const p = request.nextUrl.pathname;
+    if (p === "/" || p === "/privacidade") return NextResponse.next();
     return new NextResponse(
       "<!doctype html><meta charset=utf-8><title>Agenda Aviva</title><body style='font-family:sans-serif;padding:32px'><h1>Agenda Aviva</h1><p>O app ainda está sendo configurado (faltam as chaves do Supabase na Vercel).</p></body>",
       { status: 503, headers: { "content-type": "text/html; charset=utf-8" } },
@@ -38,7 +41,7 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(p + "/"));
+  const isPublic = path === "/" || PUBLIC_PATHS.some((p) => path === p || path.startsWith(p + "/"));
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
