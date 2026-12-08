@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import AuthShell from "@/components/AuthShell";
-import GoogleButton from "@/components/GoogleButton";
 import { createClient } from "@/lib/supabase/client";
 import { CONSENT_VERSION } from "@/lib/types";
 
@@ -47,10 +46,6 @@ export default function CadastroPage() {
 
   return (
     <AuthShell title="Criar conta">
-      <GoogleButton label="Continuar com Google" />
-      <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase text-tinta/40">
-        <span className="h-px flex-1 bg-creme-escuro" /> ou com e-mail <span className="h-px flex-1 bg-creme-escuro" />
-      </div>
       <form onSubmit={onSubmit} className="space-y-3">
         <input className="campo" name="name" placeholder="Nome completo" autoComplete="name" minLength={2} maxLength={120} required />
         <input className="campo" name="email" type="email" placeholder="E-mail" autoComplete="email" required />

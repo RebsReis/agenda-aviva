@@ -43,7 +43,7 @@ export default function Landing() {
 
         <h2 className="titulo mt-10 text-3xl text-aviva">Seus dados</h2>
         <p className="mt-2 text-tinta/80">
-          Para criar uma conta, pedimos apenas nome e e-mail (ou o login com Google, que nos envia só o seu nome e e-mail).
+          Para criar uma conta, pedimos apenas nome, e-mail e uma senha.
           Não vendemos nem compartilhamos seus dados. Você pode baixar ou excluir seus dados a qualquer momento.
           Saiba mais na nossa <Link href="/privacidade" className="font-bold text-aviva underline">Política de Privacidade</Link>.
         </p>

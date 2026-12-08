@@ -36,8 +36,8 @@ export default function PrivacidadePage() {
         <section>
           <h2>2. Quais dados coletamos</h2>
           <ul>
-            <li><b>Nome</b> e <b>e-mail</b>, informados no cadastro ou recebidos da sua conta Google (com sua autorização).</li>
-            <li><b>Senha</b>, guardada apenas em forma criptografada (hash). Ninguém, nem a administração, consegue vê-la. Quem entra com Google não tem senha guardada.</li>
+            <li><b>Nome</b> e <b>e-mail</b>, informados por você no cadastro.</li>
+            <li><b>Senha</b>, guardada apenas em forma criptografada (hash). Ninguém, nem a administração, consegue vê-la.</li>
             <li><b>Perguntas</b> que você escrever nos eventos.</li>
             <li>Registros técnicos de acesso (data e hora de login), para segurança.</li>
           </ul>
@@ -45,15 +45,6 @@ export default function PrivacidadePage() {
           <p className="mt-2">
             <b>Aniversariantes:</b> a secretaria da igreja pode publicar no mural o nome e o <b>dia e mês</b> do aniversário (nunca o ano) de quem autorizar.
             Para retirar seu nome, peça à secretaria ou escreva para o e-mail de contato abaixo.
-          </p>
-        </section>
-
-        <section>
-          <h2>Login com Google</h2>
-          <p>
-            Se você escolher <b>Entrar com Google</b>, recebemos do Google apenas o seu <b>nome</b> e o seu <b>endereço de e-mail</b>.
-            Não acessamos seus contatos, arquivos, agenda do Google ou qualquer outro dado da sua conta Google, e não guardamos sua senha do Google.
-            Esses dados são usados só para criar e identificar sua conta na Agenda Aviva, conforme esta política, e nunca são vendidos ou repassados a terceiros.
           </p>
         </section>
 

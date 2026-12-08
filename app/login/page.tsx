@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import AuthShell from "@/components/AuthShell";
-import GoogleButton from "@/components/GoogleButton";
 import { createClient } from "@/lib/supabase/client";
 
 function LoginForm() {
@@ -39,10 +38,6 @@ function LoginForm() {
 
   return (
     <AuthShell title="Entrar">
-      <GoogleButton />
-      <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase text-tinta/40">
-        <span className="h-px flex-1 bg-creme-escuro" /> ou com e-mail <span className="h-px flex-1 bg-creme-escuro" />
-      </div>
       <form onSubmit={onSubmit} className="space-y-3">
         <input className="campo" name="email" type="email" placeholder="Seu e-mail" autoComplete="email" required />
         <input className="campo" name="password" type="password" placeholder="Senha" autoComplete="current-password" required />
