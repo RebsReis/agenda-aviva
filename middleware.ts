@@ -35,10 +35,13 @@ export async function middleware(request: NextRequest) {
     },
   );
 
-  // Renova a sessão e confere o usuário no servidor do Supabase
+  // Lê a sessão do cookie (sem ir ao servidor do Supabase a cada toque) e renova o login
+  // só quando ele expira. A verificação de verdade é feita nas páginas (getUser) e no
+  // próprio banco (regras RLS), então aqui basta saber se existe uma sessão.
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user ?? null;
 
   const path = request.nextUrl.pathname;
   const isPublic = path === "/" || PUBLIC_PATHS.some((p) => path === p || path.startsWith(p + "/"));
