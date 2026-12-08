@@ -45,7 +45,7 @@ Aparece no topo da tela inicial, em **Todos** e no filtro **Mural da igreja** (q
 - Consentimento explícito no cadastro (e também para quem entra pelo Google).
 - **Meus dados:** ver, corrigir o nome, baixar tudo (JSON) e **excluir a conta**, que apaga login, perfil e perguntas.
 - Histórico de alterações (auditoria) visível só para a admin.
-- Dados no Brasil (Supabase `sa-east-1`, São Paulo).
+- Banco no Supabase (projeto atual em `us-east-1`, EUA; a Política de Privacidade informa a transferência internacional).
 
 ---
 
@@ -67,6 +67,7 @@ Aparece no topo da tela inicial, em **Todos** e no filtro **Mural da igreja** (q
    - `0008_varias_lideres.sql`: permite mais de uma líder por ministério (ex.: Mulheres).
    - `0009_midia.sql`: escalas da Mídia (Som, Luzes, Fotos e Vídeos, Datashow) e líderes da Mídia publicando avisos.
    - `0010_midia_apaga_avisos.sql`: líderes da Mídia também apagam avisos.
+   - `0012_fecha_funcoes_internas.sql`: fecha funções internas para a API (segurança).
    - `0011_equipe_ministerio.sql`: equipe da Mídia (todos da equipe postam, editam e apagam avisos).
 
 ### 2. Configurar o login

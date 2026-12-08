@@ -87,14 +87,16 @@ export default function PrivacidadePage() {
         <section>
           <h2>6. Onde ficam e como protegemos</h2>
           <p>
-            Os dados ficam no Supabase, em servidores localizados em São Paulo (Brasil), com conexão criptografada (HTTPS), regras de acesso no próprio banco de dados
-            (cada pessoa só acessa o que pode), registro de alterações e backups. O site é hospedado pela Vercel.
+            Os dados ficam no Supabase, em servidores da Amazon Web Services localizados nos <b>Estados Unidos</b>, com conexão criptografada (HTTPS),
+            dados criptografados no armazenamento, regras de acesso no próprio banco de dados (cada pessoa só acessa o que pode) e registro de alterações.
+            O site é hospedado pela Vercel. Essa transferência internacional segue o art. 33 da LGPD, com o seu consentimento e com fornecedores que
+            adotam cláusulas contratuais e padrões de proteção de dados compatíveis.
           </p>
         </section>
 
         <section>
           <h2>7. Por quanto tempo guardamos</h2>
-          <p>Enquanto sua conta existir. Ao excluir a conta, apagamos nome, e-mail, login e suas perguntas de forma definitiva. Cópias de backup são eliminadas automaticamente em até 7 dias.</p>
+          <p>Enquanto sua conta existir. Ao excluir a conta, apagamos nome, e-mail, login e suas perguntas de forma definitiva. Cópias de backup, quando existirem, são eliminadas automaticamente pelo provedor.</p>
         </section>
 
         <section>
