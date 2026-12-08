@@ -15,10 +15,9 @@ import {
 } from "./actions";
 
 export default async function MuralPage({ searchParams }: { searchParams: Promise<{ m?: string; pix?: string }> }) {
-  const session = await requireSession();
   const { m, pix } = await searchParams;
   const month = m && /^\d{4}-\d{2}$/.test(m) ? `${m}-01` : todayISO();
-  const { today, start, announcements, duties, birthdays, giving } = await loadMural(month);
+  const [session, { today, start, announcements, duties, birthdays, giving }] = await Promise.all([requireSession(), loadMural(month)]);
   const podeAvisos = session.canManageAvisos;
   const podeApagarAvisos = session.canDeleteAvisos;
   const podeEscalas = session.canManageEscalas;

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Ministry, Profile } from "@/lib/types";
@@ -24,34 +25,38 @@ export type Session = {
 };
 
 /**
- * Exige login e consentimento. Redireciona se faltar algum dos dois.
+ * Usuário logado (verificado no servidor do Supabase).
+ * Com cache(): várias chamadas na mesma página fazem uma consulta só.
  */
-export async function requireSession(): Promise<Session> {
+export const getCurrentUser = cache(async () => {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  return user;
+});
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .single<Profile>();
+/**
+ * Exige login e consentimento. Redireciona se faltar algum dos dois.
+ * As consultas rodam em paralelo e o resultado fica em cache durante a página.
+ */
+export const requireSession = cache(async (): Promise<Session> => {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  const supabase = await createClient();
+
+  const [{ data: profile }, { data: aal }, { data: led }, { data: teams }] = await Promise.all([
+    supabase.from("profiles").select("*").eq("id", user.id).single<Profile>(),
+    supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+    supabase.from("ministry_leaders").select("ministries(*, ministry_leaders(user_id, leader_name))").eq("user_id", user.id),
+    supabase.from("ministry_members").select("ministries(*)").eq("user_id", user.id),
+  ]);
 
   if (!profile) redirect("/login");
   if (!profile.consent_at) redirect("/consentimento");
-
   // Quem ativou as duas etapas precisa digitar o código ao entrar
-  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") redirect("/verificar-2fa");
 
-  const { data: led } = await supabase
-    .from("ministry_leaders")
-    .select("ministries(*, ministry_leaders(user_id, leader_name))")
-    .eq("user_id", user.id);
-
-  const { data: teams } = await supabase.from("ministry_members").select("ministries(*)").eq("user_id", user.id);
   const teamMinistries = ((teams ?? []) as unknown as { ministries: Ministry | null }[])
     .map((t) => t.ministries)
     .filter((m): m is Ministry => !!m);
@@ -62,6 +67,7 @@ export async function requireSession(): Promise<Session> {
     .filter((m): m is Ministry => !!m)
     .sort((a, b) => a.name.localeCompare(b.name));
   const isSecretary = profile.role === "secretaria";
+  const divulga = [...ledMinistries, ...teamMinistries].some((m) => m.publica_avisos);
   return {
     profile,
     isAdmin,
@@ -69,13 +75,13 @@ export async function requireSession(): Promise<Session> {
     teamMinistries,
     canEdit: isAdmin || ledMinistries.length > 0,
     isSecretary,
-    canManageAvisos: isAdmin || [...ledMinistries, ...teamMinistries].some((m) => m.publica_avisos),
-    canDeleteAvisos: isAdmin || [...ledMinistries, ...teamMinistries].some((m) => m.publica_avisos),
+    canManageAvisos: isAdmin || divulga,
+    canDeleteAvisos: isAdmin || divulga,
     canManageEscalas: isAdmin || isSecretary,
     twoFactor: aal?.currentLevel === "aal2",
     hasTwoFactor: aal?.nextLevel === "aal2",
   };
-}
+});
 
 /**
  * Pode editar o evento?

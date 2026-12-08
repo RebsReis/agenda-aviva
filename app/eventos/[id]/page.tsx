@@ -8,11 +8,11 @@ import { answerQuestion, askQuestion, deleteQuestion } from "@/app/eventos/actio
 import type { EventRow, MinistryLeader, Question } from "@/lib/types";
 
 export default async function EventoPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await requireSession();
   const { id } = await params;
   const supabase = await createClient();
 
-  const [{ data: ev }, { data: qs }] = await Promise.all([
+  const [session, { data: ev }, { data: qs }] = await Promise.all([
+    requireSession(),
     supabase.from("events").select("*, ministries(id, name, color, ministry_leaders(user_id, leader_name))").eq("id", id).maybeSingle(),
     supabase.from("questions").select("*").eq("event_id", id).order("created_at"),
   ]);

@@ -8,7 +8,7 @@ import DutyBoard from "@/components/DutyBoard";
 import ChipRow from "@/components/ChipRow";
 import MinistryTeam from "@/components/MinistryTeam";
 import { loadMural } from "@/lib/mural";
-import { requireSession } from "@/lib/auth";
+import { getCurrentUser, requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import {
   DIAS_CURTOS, MESES, OFFSET, addDays, addMonths, dayLabel, dayOf, isValidDay, parseDay, rangeFor, todayISO, type View,
@@ -20,18 +20,16 @@ type Search = { v?: string; d?: string; m?: string; equipe?: string; ok?: string
 export default async function AgendaPage({ searchParams }: { searchParams: Promise<Search> }) {
   // Visitante sem login vê a página pública que explica o app
   if (!SUPABASE_READY) return <Landing />;
-  const {
-    data: { user: visitor },
-  } = await (await createClient()).auth.getUser();
+  const visitor = await getCurrentUser();
   if (!visitor) return <Landing />;
 
-  const session = await requireSession();
   const sp = await searchParams;
   const view: View = sp.v === "semana" || sp.v === "ano" ? sp.v : "mes";
   const today = todayISO();
   const day = isValidDay(sp.d) ? sp.d : today;
   const ministryFilter = sp.m ?? "";
   const { start, end } = rangeFor(view, day);
+  const monthStart = `${day.slice(0, 7)}-01`;
 
   const supabase = await createClient();
   let query = supabase
@@ -41,10 +39,22 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
     .lt("starts_at", `${end}T00:00:00${OFFSET}`)
     .order("starts_at");
   if (ministryFilter) query = query.eq("ministry_id", ministryFilter);
-  const [{ data: eventsData }, { data: ministriesData }, mural] = await Promise.all([
+
+  // Tudo em paralelo: sessão, eventos, ministérios, mural e escalas do ministério filtrado
+  const [session, { data: eventsData }, { data: ministriesData }, mural, { data: dutyData }] = await Promise.all([
+    requireSession(),
     query,
     supabase.from("ministries").select("id, name, color, publica_avisos, ministry_leaders(user_id)").order("name"),
     loadMural(),
+    ministryFilter
+      ? supabase
+          .from("duties")
+          .select("*")
+          .eq("ministry_id", ministryFilter)
+          .gte("duty_date", monthStart)
+          .lt("duty_date", addMonths(monthStart, 1))
+          .order("duty_date")
+      : Promise.resolve({ data: [] as Duty[] }),
   ]);
   const events = (eventsData ?? []) as EventRow[];
   // "Mural da igreja" (cultos e eventos da igreja toda) aparece logo depois de "Todos"
@@ -59,17 +69,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   const filteredName = ministries.find((m) => m.id === ministryFilter)?.name ?? "";
   const dutyTypes = ESCALAS_MINISTERIO[filteredName];
   const canEditDuties = !!ministryFilter && (session.isAdmin || session.ledMinistries.some((m) => m.id === ministryFilter));
-  const monthStart = `${day.slice(0, 7)}-01`;
-  const { data: dutyData } = ministryFilter && dutyTypes
-    ? await supabase
-        .from("duties")
-        .select("*")
-        .eq("ministry_id", ministryFilter)
-        .gte("duty_date", monthStart)
-        .lt("duty_date", addMonths(monthStart, 1))
-        .order("duty_date")
-    : { data: [] };
-  const filteredDuties = (dutyData ?? []) as Duty[];
+  const filteredDuties = (dutyTypes ? dutyData ?? [] : []) as Duty[];
 
   const byDay = new Map<string, EventRow[]>();
   for (const e of events) {
@@ -194,6 +194,7 @@ function MonthGrid({ day, byDay, today, link }: { day: string; byDay: Map<string
           c ? (
             <Link
               key={c}
+              prefetch={false}
               href={link({ v: "semana", d: c })}
               className={`flex aspect-square flex-col items-center justify-center rounded-lg text-sm font-semibold ${c === today ? "bg-aviva text-white" : "hover:bg-creme"}`}
             >
