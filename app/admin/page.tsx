@@ -78,9 +78,17 @@ export default async function AdminPage() {
                     <button className="botao-sec py-2">Adicionar</button>
                   </form>
 
-                  <form action={deleteMinistry.bind(null, m.id)} className="mt-3 text-right">
-                    <button className="text-xs font-semibold text-red-600">Excluir ministério (apaga os eventos dele)</button>
-                  </form>
+                  <details className="mt-3 text-right">
+                    <summary className="cursor-pointer list-none text-xs font-semibold text-red-600">Excluir ministério</summary>
+                    <form action={deleteMinistry.bind(null, m.id)} className="mt-2 rounded-xl border-2 border-red-200 bg-red-50 p-3 text-left text-sm">
+                      <p className="font-bold text-red-700">Excluir “{m.name}”?</p>
+                      <p className="mt-1 text-red-700/80">Apaga também todos os eventos, perguntas e escalas deste ministério, e tira as líderes do cargo. Não dá para desfazer.</p>
+                      <label className="mt-2 flex items-center gap-2">
+                        <input type="checkbox" name="confirm" required className="h-5 w-5 accent-red-600" /> Entendo e quero excluir
+                      </label>
+                      <button className="mt-2 w-full rounded-xl bg-red-600 px-4 py-2 font-bold text-white">Excluir definitivamente</button>
+                    </form>
+                  </details>
                 </div>
               );
             })}

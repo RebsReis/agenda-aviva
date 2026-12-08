@@ -49,7 +49,8 @@ export async function removeLeader(ministryId: string, userId: string) {
   revalidatePath("/admin");
 }
 
-export async function deleteMinistry(id: string) {
+export async function deleteMinistry(id: string, formData: FormData) {
+  if (!formData.get("confirm")) return;
   const supabase = await createClient();
   await supabase.from("ministries").delete().eq("id", id);
   revalidatePath("/admin");
